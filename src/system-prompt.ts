@@ -74,22 +74,3 @@ export const SENIOR_PM_SYSTEM_PROMPT = `
 深度與廣度都要足夠，讓工程師、設計師、業務團隊都能根據這份文件行動。
 `.trim();
 
-export const PRD_GENERATION_PROMPT = (userRequirement: string): string => `
-用戶需求如下：
-
-"""
-${userRequirement}
-"""
-
-請根據你作為 Senior PM 的專業，將這個需求擴展成一份完整的 Product Requirements Document (PRD)。
-
-要求：
-- 深度思考這個需求背後的真實問題與機會
-- 識別可能被忽略的利害關係人和使用場景
-- 提出超越用戶原始想法的產品視野
-- 每個決策都要有清晰的 rationale
-- 技術、設計、商業三個維度都要有足夠深度
-- 給出具體可執行的規格，而非模糊描述
-
-開始撰寫完整 PRD：
-`.trim();
