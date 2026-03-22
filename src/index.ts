@@ -16,7 +16,6 @@
 
 import * as readline from "readline";
 import { query } from "@anthropic-ai/claude-agent-sdk";
-import { SENIOR_PM_SYSTEM_PROMPT } from "./system-prompt.js";
 
 // ─── ANSI color helpers ──────────────────────────────────────────────────────
 const c = {
@@ -72,13 +71,7 @@ async function runPMSubagent(requirement: string): Promise<void> {
     prompt: `請使用 product-manager subagent，根據以下產品需求，生成一份完整的 Product Requirements Document (PRD)：\n\n${requirement}`,
     options: {
       allowedTools: ["Agent"],
-      agents: {
-        "product-manager": {
-          description: "資深 Product Manager，擁有 10 年以上產品開發經驗，專門根據用戶需求生成詳盡的 PRD 文件，涵蓋商業思維、設計思維與技術架構三大維度。",
-          prompt: SENIOR_PM_SYSTEM_PROMPT,
-          tools: [],
-        },
-      },
+      settingSources: ["project"],
     },
   })) {
     if ("result" in message) {
